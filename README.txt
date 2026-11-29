@@ -1,0 +1,51 @@
+NEXORA CREATIVE STUDIO WEBSITE
+==============================
+
+What's in this folder
+---------------------
+index.html        The page: all the text, sections and layout.
+css/styles.css    Colors, fonts, hover effects and animations.
+js/app.js         Everything that moves: the cats, laser pointer, folders,
+                  Jomar's typing bubble, the video reel and the form helper.
+js/runtime.js     A small engine that draws the page and keeps it updated.
+                  You shouldn't need to touch this file.
+images/           Every image used on the site (cats, hero, Jomar).
+
+Keep these folders together exactly as they are. The page looks for the
+images, css and js folders next to index.html.
+
+
+How to put it online
+--------------------
+Upload the WHOLE folder (not just index.html) to any web host, for example:
+
+  * Netlify: go to app.netlify.com/drop and drag this folder onto the page.
+  * GitHub Pages, Cloudflare Pages or Vercel: add the folder to a project and deploy.
+  * Hostinger, Bluehost, Namecheap or any cPanel host: upload the contents
+    into the public_html folder with the File Manager.
+
+Then point nexoraglobal.studio at the host from your domain settings.
+Each host has a short guide for this, usually called "custom domain."
+
+To preview on your own computer, double-click index.html. It opens in your browser.
+
+
+Before you launch
+-----------------
+1. Contact form: it doesn't send messages yet. Connect it to a form service
+   such as Formspree, Jotform or Netlify Forms. In index.html, find
+   <form id="note-form"> and follow your service's instructions.
+2. Phone: in index.html, search for [YOUR PHONE] (it appears twice) and
+   replace it, or delete those lines.
+3. Social links: in index.html, search for >Instagram<, >LinkedIn< and
+   >TikTok<. Change each href="#" to your profile address.
+4. Portfolio folders: replace [CLIENT OR INDUSTRY] with your real projects.
+   It appears on the three folders in index.html and in workDefs in
+   js/app.js. In index.html, also replace
+   [A SHORT DESCRIPTION OF THE PROJECT] and [ONE LINE ON HOW IT HELPED].
+5. Videos and podcast: add your real video links when they're ready.
+6. Legal pages: the Privacy Policy, Terms of Use and Disclaimer links in the
+   footer still need their own pages.
+
+Fonts load from Google Fonts, so the site needs an internet connection to
+show the right typefaces.
