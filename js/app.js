@@ -104,6 +104,7 @@ class Component extends DCLogic {
   componentDidMount() {
     window.addEventListener('pointermove', this.onMove);
     window.addEventListener('pointermove', this.lzMove);
+    window.addEventListener('pointerdown', this.lzMove);
     window.addEventListener('pointermove', this.onCatEyes);
     window.addEventListener('pointerup', this.lzRelease);
     window.addEventListener('pointercancel', this.lzRelease);
@@ -234,22 +235,24 @@ class Component extends DCLogic {
     if (this.state.lz.held) return;
     var pin = this.lzPinPos(), W = window.innerWidth, floor = window.innerHeight - 108;
     this.lzT0 = performance.now(); this.lzNext = 0;
-    var lz = Object.assign({}, this.state.lz, { held: true, elapsed: 0, pin: pin, dot: { x: pin.x, y: floor },
+    var lz = Object.assign({}, this.state.lz, { held: true, touch: !!this.lzTouch, elapsed: 0, pin: pin, dot: { x: pin.x, y: floor },
       cats: [{ x: pin.x - 60, y: 1, mode: 'gone', dir: 1 }, { x: pin.x + 60, y: 1, mode: 'gone', dir: -1 }] });
     this.setState({ lz: lz });
     if (!this.lzRaf) this.lzRaf = requestAnimationFrame(this.lzTick);
   }
-  lzRelease() {
+  lzRelease(force) {
     if (!this.state.lz.held) return;
+    // on touch screens the game keeps going after you lift your finger, so you can steer with it
+    if (this.state.lz.touch && force !== true) return;
     this.setState({ lz: Object.assign({}, this.state.lz, { held: false, on: [false, false] }) });
   }
   lzMove(e) {
-    if (this.state.lz.held && Math.abs(e.clientX - this.lzHand.x) > 2) this.lzHand = { x: e.clientX, t: performance.now() };
+    if (this.state.lz.held && (e.type === 'pointerdown' || Math.abs(e.clientX - this.lzHand.x) > 2)) this.lzHand = { x: e.clientX, t: performance.now() };
   }
   lzTick(now) {
     var self = this, s = this.state.lz, e = now - this.lzT0, W = window.innerWidth, H = window.innerHeight, floor = H - 108;
     var cats = s.cats.map(function (c) { return { x: c.x, y: c.y == null ? 1 : c.y, mode: c.mode, dir: c.dir || 1, until: c.until || 0 }; });
-    var dot = { x: s.dot.x, y: s.dot.y }, on = [false, false], handMoving = now - this.lzHand.t < 350;
+    var dot = { x: s.dot.x, y: s.dot.y }, on = [false, false], handMoving = now - this.lzHand.t < (s.touch ? 900 : 350);
     if (s.held) {
       // the dot follows your hand if you move it, otherwise it darts around on its own (at paw height)
       if (handMoving) { this.lzDart = { x: Math.max(60, Math.min(W - 60, this.lzHand.x)), y: floor }; this.lzNext = now + 500; }
@@ -304,8 +307,9 @@ class Component extends DCLogic {
     var pin = this.lzPinPos();
     var ang = Math.atan2(dot.x - pin.x, dot.y - pin.y) * 180 / Math.PI;
     ang = Math.max(-40, Math.min(40, ang));
-    this.setState({ lz: { held: s.held, elapsed: e, angle: s.held ? ang : 0, pin: pin, dot: dot, cats: cats, on: on } });
-    var busy = s.held || cats.some(function (c) { return c.mode && c.mode !== 'gone'; });
+    var held = s.held && !(s.touch && e > 6300);   // a tapped (touch) game ends by itself once the cats have left
+    this.setState({ lz: { held: held, touch: held && s.touch, elapsed: e, angle: held ? ang : 0, pin: pin, dot: dot, cats: cats, on: on } });
+    var busy = held || cats.some(function (c) { return c.mode && c.mode !== 'gone'; });
     this.lzRaf = busy ? requestAnimationFrame(this.lzTick) : 0;
   }
   respond() {
@@ -346,6 +350,7 @@ class Component extends DCLogic {
     window.removeEventListener('pointermove', this.onCatEyes);
     if (this.eyeFrame) cancelAnimationFrame(this.eyeFrame);
     window.removeEventListener('pointermove', this.lzMove);
+    window.removeEventListener('pointerdown', this.lzMove);
     window.removeEventListener('pointerup', this.lzRelease);
     window.removeEventListener('pointercancel', this.lzRelease);
     window.removeEventListener('blur', this.lzRelease);
@@ -477,10 +482,15 @@ class Component extends DCLogic {
           box: 'position: absolute; z-index: 2; bottom: calc(100% - 4px); left: ' + (m === 'off' ? '-14%' : m === 'flee' ? 'calc(100% + 60vw)' : 'calc(62% + 10px)') + '; width: ' + sp.w + 'px; line-height: 0; opacity: ' + (run ? 1 : 0) + '; ' + (fl === 'gone' ? 'display: none; ' : '') + 'transition: ' + (m === 'enter' ? 'left 1.4s linear, opacity .2s ease' : m === 'flee' ? 'left 1s cubic-bezier(.5, 0, .9, .6) .25s' : 'none'),
           lounge: 'position: absolute; z-index: 2; top: 0; left: calc(62% - 30px); width: 220px; line-height: 0; transform: translateY(-59%); ' + (m === 'act' ? 'animation: nx-flop .7s ease-out' : 'display: none') }; })(),
       setLzPin: function (el) { self.lzPinEl = el; },
-      lzPress: function (ev) { if (ev && ev.preventDefault) ev.preventDefault(); self.lzHand = { x: ev ? ev.clientX : 0, t: 0 }; self.lzStart(); },
-      lzKeyDown: function (ev) { if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); self.lzStart(); } },
+      lzPress: function (ev) { if (ev && ev.preventDefault) ev.preventDefault();
+        var touch = !!(ev && ev.pointerType && ev.pointerType !== 'mouse');
+        if (touch && self.state.lz.held && self.state.lz.touch) { self.lzRelease(true); return; }
+        self.lzHand = { x: ev ? ev.clientX : 0, t: 0 }; self.lzTouch = touch; self.lzStart(); },
+      lzKeyDown: function (ev) { if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); self.lzTouch = false; self.lzStart(); } },
       lzKeyUp: function (ev) { if (ev.key === ' ' || ev.key === 'Enter') self.lzRelease(); },
       lzSway: 'position: absolute; right: -17px; top: 29px; z-index: 2; width: 18px; height: 140px; transform-origin: 9px 0; ' + (st.lz.held ? 'animation: none' : 'animation: lz-sway 3.2s ease-in-out infinite'),
+      lzLayer: 'position: fixed; inset: 0; z-index: 60; overflow: hidden; ' + (st.lz.held && st.lz.touch ? 'pointer-events: auto; touch-action: none' : 'pointer-events: none'),
+      lzRing: 'position: absolute; left: 3px; top: -6px; width: 32px; height: 118px; border-radius: 16px; pointer-events: none; ' + (st.lz.held ? 'display: none' : 'animation: lz-pulse 2.2s ease-out infinite'),
       lzTilt: 'position: absolute; inset: 0; transform-origin: 9px 0; transform: rotate(' + (-st.lz.angle).toFixed(2) + 'deg)',
       lzButton: 'position: absolute; left: 15px; top: 22px; width: 8px; height: 11px; border-radius: 3px; border: 1.5px solid #0b0b0b; background: ' + (st.lz.held ? '#ff2b3a; box-shadow: 0 0 8px 2px rgba(255, 43, 58, .8)' : '#b3202b'),
       lzSvg: 'position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; ' + (st.lz.held ? '' : 'display: none'),

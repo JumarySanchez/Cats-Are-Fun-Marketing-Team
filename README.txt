@@ -3,7 +3,8 @@ NEXORA CREATIVE STUDIO WEBSITE
 
 What's in this folder
 ---------------------
-index.html        The page: all the text, sections and layout.
+index.html        The home page: all the text, sections and layout.
+legal.html        Privacy Policy, Terms of Use, Disclaimer and Accessibility Statement.
 css/styles.css    Colors, fonts, hover effects and animations.
 js/app.js         Everything that moves: the cats, laser pointer, folders,
                   Jomar's typing bubble, the video reel and the form helper.
@@ -44,8 +45,9 @@ Before you launch
    js/app.js. In index.html, also replace
    [A SHORT DESCRIPTION OF THE PROJECT] and [ONE LINE ON HOW IT HELPED].
 5. Videos and podcast: add your real video links when they're ready.
-6. Legal pages: the Privacy Policy, Terms of Use and Disclaimer links in the
-   footer still need their own pages.
+6. Legal page (legal.html): fill in [YOUR STATE], [YOUR WEB HOST],
+   [YOUR FORM SERVICE] and [YOUR PHONE], and have a lawyer give it a quick
+   review if you can. Update the "Last updated" date whenever you change it.
 
 Fonts load from Google Fonts, so the site needs an internet connection to
 show the right typefaces.

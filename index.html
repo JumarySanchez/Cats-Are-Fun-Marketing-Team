@@ -182,10 +182,11 @@
         <div ref="{{ setLzPin }}" class="lz-sway" style="{{ lzSway }}">
           <div style="{{ lzTilt }}">
             <span aria-hidden="true" style="position: absolute; left: 8px; top: 0; width: 2px; height: 24px; background: #3a2a1a"></span>
-            <button type="button" class="lz-btn" aria-label="Laser pointer. Press and hold to play with the cats." onPointerDown="{{ lzPress }}" onKeyDown="{{ lzKeyDown }}" onKeyUp="{{ lzKeyUp }}" style="position: absolute; left: -10px; top: 20px; width: 38px; height: 112px; padding: 0; border: 0; background: transparent; cursor: grab">
-              <span aria-hidden="true" style="position: absolute; left: 11px; top: 0; width: 16px; height: 96px; border-radius: 8px 8px 4px 4px; background: linear-gradient(90deg, #2a2f3b, #4b5263 45%, #232733); border: 2px solid #0b0b0b; box-sizing: border-box"></span>
+            <button type="button" class="lz-btn" aria-label="Laser pointer. Press and hold to play with the cats. On a touch screen, tap it once, then drag your finger anywhere." onPointerDown="{{ lzPress }}" onKeyDown="{{ lzKeyDown }}" onKeyUp="{{ lzKeyUp }}" style="position: absolute; left: -10px; top: 20px; width: 38px; height: 112px; padding: 0; border: 0; background: transparent; cursor: grab">
+              <span aria-hidden="true" class="lz-ring" style="{{ lzRing }}"></span>
+              <span aria-hidden="true" style="position: absolute; left: 11px; top: 0; width: 16px; height: 96px; border-radius: 8px 8px 4px 4px; background: linear-gradient(90deg, #2a2f3b, #4b5263 45%, #232733); border: 2px solid #0b0b0b; box-sizing: border-box; box-shadow: 0 0 0 3px #ff5c9e, 0 0 0 5px #0b0b0b"></span>
               <span aria-hidden="true" style="{{ lzButton }}"></span>
-              <span aria-hidden="true" style="position: absolute; left: 13px; top: 93px; width: 12px; height: 13px; border-radius: 2px 2px 6px 6px; background: linear-gradient(90deg, #a9b0bd, #eef1f6 50%, #9aa1ae); border: 2px solid #0b0b0b; box-sizing: border-box"></span>
+              <span aria-hidden="true" style="position: absolute; left: 13px; top: 93px; width: 12px; height: 13px; border-radius: 2px 2px 6px 6px; background: linear-gradient(90deg, #a9b0bd, #eef1f6 50%, #9aa1ae); border: 2px solid #0b0b0b; box-sizing: border-box; box-shadow: 0 0 0 3px #ff5c9e, 0 0 0 5px #0b0b0b"></span>
             </button>
           </div>
         </div>
@@ -212,11 +213,12 @@
       <p class="nx-sr" aria-live="polite">{{ spoken }}</p>
 </div>
         <h3 style="margin: 0 0 12px; max-width: calc(100% - 150px); font-family: 'Open Sans', Inter, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.15">Start your note</h3>
-        <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">Name<input name="name" type="text" autocomplete="name" required style="min-height: 48px; padding: 0 14px; border: 2px solid #0b0b0b; border-radius: 12px; font: 400 16px Inter, system-ui, sans-serif; background: #fefeec"></label>
-        <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">Email<input name="email" type="email" autocomplete="email" required style="min-height: 48px; padding: 0 14px; border: 2px solid #0b0b0b; border-radius: 12px; font: 400 16px Inter, system-ui, sans-serif; background: #fefeec"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">Name<input name="name" type="text" autocomplete="name" required="" style="min-height: 48px; padding: 0 14px; border: 2px solid #0b0b0b; border-radius: 12px; font: 400 16px Inter, system-ui, sans-serif; background: #fefeec"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">Email<input name="email" type="email" autocomplete="email" required="" style="min-height: 48px; padding: 0 14px; border: 2px solid #0b0b0b; border-radius: 12px; font: 400 16px Inter, system-ui, sans-serif; background: #fefeec"></label>
         <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">Topic<select name="topic" value="{{ topic }}" onChange="{{ setTopic }}" style="min-height: 48px; padding: 0 12px; border: 2px solid #0b0b0b; border-radius: 12px; font: 400 16px Inter, system-ui, sans-serif; background: #fefeec; color: #0b0b0b"><option value="">Choose a topic</option><sc-for list="{{ topicOptions }}" as="t" hint-placeholder-count="7"><option value="{{ t.value }}">{{ t.value }}</option></sc-for></select></label>
-        <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">What’s on your mind?<textarea name="message" rows="5" required value="{{ note }}" onChange="{{ setNote }}" style="padding: 12px 14px; border: 2px solid #0b0b0b; border-radius: 12px; font: 400 16px/1.5 Inter, system-ui, sans-serif; background: #fefeec; resize: vertical"></textarea></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">What’s on your mind?<textarea name="message" rows="5" required="" value="{{ note }}" onChange="{{ setNote }}" style="padding: 12px 14px; border: 2px solid #0b0b0b; border-radius: 12px; font: 400 16px/1.5 Inter, system-ui, sans-serif; background: #fefeec; resize: vertical"></textarea></label>
         <button type="submit" class="nx-cta" style="align-self: flex-start; min-height: 48px; padding: 0 26px; border: 2px solid #0b0b0b; border-radius: 14px; background: #ff5c9e; color: #0b0b0b; font: 700 17px Inter, system-ui, sans-serif; cursor: pointer; box-shadow: 4px 4px 0 #0b0b0b">Send it</button>
+        <p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: #3d3d33">We only use your name and email to reply to you, and we never sell them. Please don’t include passwords, account numbers or other sensitive details. See our <a href="legal.html#privacy" style="color: #0b0b0b; font-weight: 600">Privacy Policy</a>.</p>
         <p aria-live="polite" style="margin: 0; font-size: 14px; line-height: 1.5; color: #3a3a3a">{{ noteStatus }}</p>
       </form>
     </div>
@@ -232,7 +234,7 @@
       </ul>
     </div>
   </section>
-  <div aria-hidden="true" style="position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden">
+  <div aria-hidden="true" style="{{ lzLayer }}">
     <svg style="{{ lzSvg }}"><line x1="{{ lzBeam.x1 }}" y1="{{ lzBeam.y1 }}" x2="{{ lzBeam.x2 }}" y2="{{ lzBeam.y2 }}" stroke="rgba(255, 40, 60, .55)" stroke-width="2.5" stroke-linecap="round"></line></svg>
     <sc-for list="{{ lzCats }}" as="c" hint-placeholder-count="2">
       <div data-shoo="{{ c.id }}" title="Shoo!" onClick="{{ shooCat }}" style="{{ c.style }}"><img src="{{ c.src }}" alt="" style="{{ c.img }}"><div class="nx-anim" style="{{ c.rig }}"><img src="{{ c.r.body }}" alt="" style="display: block; width: 100%; height: auto"><sc-for list="{{ c.r.parts }}" as="p" hint-placeholder-count="1"><img class="nx-anim" src="{{ p.src }}" alt="" style="{{ p.style }}"></sc-for><sc-for list="{{ c.r.eyes }}" as="q" hint-placeholder-count="2"><span style="{{ q.style }}"><span style="{{ q.pupil }}"></span></span></sc-for></div></div>
@@ -273,11 +275,11 @@
         </div>
         <nav aria-label="Footer" class="nx-foot" style="display: flex; flex-direction: column; gap: 10px; font-size: 15px"><span style="font-weight: 700; color: #ff5c9e">Explore</span><a href="#help">Services</a><a href="#watch">Free tips &amp; videos</a><a href="#watch">Podcast</a><a href="#contact">Contact</a></nav>
         <div class="nx-foot" style="display: flex; flex-direction: column; gap: 10px; font-size: 15px"><span style="font-weight: 700; color: #ff5c9e">Connect</span><a href="mailto:nexora@nexoraglobal.studio">nexora@nexoraglobal.studio</a><a href="tel:[YOUR PHONE]">[YOUR PHONE]</a><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">TikTok</a></div>
-        <nav aria-label="Legal" class="nx-foot" style="display: flex; flex-direction: column; gap: 10px; font-size: 15px"><span style="font-weight: 700; color: #ff5c9e">Legal</span><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Disclaimer</a></nav>
+        <nav aria-label="Legal" class="nx-foot" style="display: flex; flex-direction: column; gap: 10px; font-size: 15px"><span style="font-weight: 700; color: #ff5c9e">Legal</span><a href="legal.html#privacy">Privacy Policy</a><a href="legal.html#terms">Terms of Use</a><a href="legal.html#disclaimer">Disclaimer</a><a href="legal.html#accessibility">Accessibility</a></nav>
       </div>
       <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding-top: 24px; border-top: 1px solid #3a3a3a; font-size: 13px; line-height: 1.5; color: #b9b6a8">
         <span>© 2026 Nexora Creative Studio. All rights reserved.</span>
-        <span style="max-width: 46em">Tips and videos on this site are for education only and aren’t legal, financial or insurance advice.</span>
+        <span style="max-width: 46em">Tips and videos on this site are for education only and aren’t legal, financial or insurance advice. Not affiliated with Canva, Figma or the other tools we mention.</span>
       </div>
     </div>
   </footer>
