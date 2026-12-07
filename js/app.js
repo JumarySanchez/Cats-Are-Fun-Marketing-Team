@@ -78,11 +78,11 @@ class Component extends DCLogic {
     };
     this.episodeDefs = [
       { topic: 'gems', short: 'Fonts', title: 'Hidden gems in Canva fonts' },
-      { topic: 'gems', short: 'Landing page', title: 'Start a landing page in Canva' },
+      { topic: 'gems', short: 'OOTD Canva', title: 'OOTD Canva Reel', src: 'videos/ootd-canva-reel.mp4' },
       { topic: 'gems', short: 'Email template', title: 'Design an email template in Canva' },
-      { topic: 'now', short: 'Same energy', title: 'Why your subject line and preview text need the same energy' },
+      { topic: 'now', short: 'Inbox Era', title: 'Inbox Era Expressions', src: 'videos/inbox-era-expressions.mp4' },
       { topic: 'now', short: 'Button up top', title: 'Link your button right away' },
-      { topic: 'now', short: 'Layout', title: 'An email layout people actually read' },
+      { topic: 'now', short: 'Midcentury', title: 'Email Marketing: Midcentury', src: 'videos/email-marketing-midcentury.mp4' },
       { topic: 'now', short: 'Safe forms', title: 'Collecting documents? Use a trusted form like Jotform, not a DIY AI upload page' },
       { topic: 'apps', short: 'Budget apps', title: 'Affordable marketing apps that are worth it' },
       { topic: 'apps', short: 'AI animation', title: 'Using AI for animations' },

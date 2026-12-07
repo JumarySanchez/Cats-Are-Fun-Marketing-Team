@@ -11,6 +11,7 @@ js/app.js         Everything that moves: the cats, laser pointer, folders,
 js/runtime.js     A small engine that draws the page and keeps it updated.
                   You shouldn't need to touch this file.
 images/           Every image used on the site (cats, hero, Jomar).
+videos/           Video clips shown in the video reel.
 
 Keep these folders together exactly as they are. The page looks for the
 images, css and js folders next to index.html.
@@ -44,7 +45,8 @@ Before you launch
    It appears on the three folders in index.html and in workDefs in
    js/app.js. In index.html, also replace
    [A SHORT DESCRIPTION OF THE PROJECT] and [ONE LINE ON HOW IT HELPED].
-5. Videos and podcast: add your real video links when they're ready.
+5. Videos: put MP4 files in videos/ and add their paths and titles to
+   episodeDefs in js/app.js. The reel includes three sample studio videos.
 6. Legal page (legal.html): fill in [YOUR STATE], [YOUR WEB HOST],
    [YOUR FORM SERVICE] and [YOUR PHONE], and have a lawyer give it a quick
    review if you can. Update the "Last updated" date whenever you change it.
