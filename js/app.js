@@ -346,6 +346,13 @@ class Component extends DCLogic {
       self.catTimer = setTimeout(function () { self.setState({ cats: 'out' }); }, 1100);
     }, 2300);
   }
+  muteOtherVideos(activeVideo) {
+    Array.prototype.forEach.call(document.querySelectorAll('.nx-marq video'), function (video) {
+      if (video === activeVideo) return;
+      video.dataset.soundPinned = 'false';
+      video.muted = true;
+    });
+  }
   componentWillUnmount() {
     window.removeEventListener('pointermove', this.onCatEyes);
     if (this.eyeFrame) cancelAnimationFrame(this.eyeFrame);
@@ -519,6 +526,21 @@ class Component extends DCLogic {
         };
       }),
       toggleMarq: function () { self.setState({ marqPaused: !self.state.marqPaused }); },
+      videoSoundEnter: function (ev) {
+        var video = ev.currentTarget;
+        self.muteOtherVideos(video);
+        if (video.dataset.soundPinned !== 'true') video.muted = false;
+      },
+      videoSoundLeave: function (ev) {
+        var video = ev.currentTarget;
+        if (video.dataset.soundPinned !== 'true') video.muted = true;
+      },
+      videoSoundClick: function (ev) {
+        var video = ev.currentTarget, soundPinned = video.dataset.soundPinned === 'true';
+        self.muteOtherVideos(video);
+        video.dataset.soundPinned = soundPinned ? 'false' : 'true';
+        video.muted = soundPinned;
+      },
       marqLabel: st.marqPaused ? 'Play the video reel' : 'Pause the video reel',
       marqIcon: st.marqPaused ? 'M7 4 L20 12 L7 20 Z' : 'M6 4 H10 V20 H6 Z M14 4 H18 V20 H14 Z',
       trackStyle: 'display: flex; width: max-content; animation: nx-marquee ' + (self.episodeDefs.length * 9) + 's linear infinite; animation-play-state: ' + (st.marqPaused ? 'paused' : 'running'),
@@ -537,11 +559,11 @@ class Component extends DCLogic {
             s2: 'position: absolute; right: ' + (10 + (i % 4) * 7) + '%; top: ' + (14 + (i % 3) * 9) + '%; width: 16%; aspect-ratio: 1 / 1; background: ' + c[1] + '; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: nx-floaty 7.5s ease-in-out ' + (d - 2) + 's infinite reverse',
             s3: 'position: absolute; right: ' + (18 + (i % 3) * 12) + '%; bottom: ' + (34 + (i % 2) * 8) + '%; width: 12%; aspect-ratio: 1 / 1; border-radius: 30%; background: ' + c[2] + '; border: 2px solid #0b0b0b; animation: nx-floaty 5s ease-in-out ' + (d - 1) + 's infinite',
             word: 'position: absolute; left: 8%; right: 8%; bottom: 9%; transform-origin: left bottom; font-family: \'Open Sans\', Inter, sans-serif; font-weight: 800; font-size: clamp(30px, 3.4vw, 48px); line-height: .95; letter-spacing: -0.02em; text-transform: uppercase; color: ' + look.ink + '; animation: nx-drifty 5s ease-in-out ' + d + 's infinite',
-            eq: 'position: absolute; right: 16px; bottom: 18px; height: 22px; color: ' + look.ink
+            eq: 'position: absolute; right: 16px; bottom: 18px; height: 22px; color: ' + look.ink + '; pointer-events: none'
           };
         });
-        return one.map(function (o) { return Object.assign({}, o, { hide: 'false' }); })
-          .concat(one.map(function (o) { return Object.assign({}, o, { hide: 'true' }); }));   // second copy makes the loop seamless
+        return one.map(function (o) { return Object.assign({}, o, { hide: 'false', controls: true }); })
+          .concat(one.map(function (o) { return Object.assign({}, o, { hide: 'true', controls: false }); }));   // second copy makes the loop seamless
       })(),
       hlLines: ['You bring', 'the idea.', 'I’ll bring', 'the sparkle.'].reduce(function (acc, line) {
         var chars = line.split('').map(function (ch) {

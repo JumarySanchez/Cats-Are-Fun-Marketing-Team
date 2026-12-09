@@ -134,6 +134,14 @@
       else el.checked = !!val;
       return;
     }
+    if (k === 'muted' && v.tag === 'video') {
+      if (val === old) return;
+      var isMuted = val !== false && val != null;
+      el.muted = isMuted;
+      if (isMuted) el.setAttribute(k, '');
+      else el.removeAttribute(k);
+      return;
+    }
     if (val === old) return;
     if (val === false || val == null) el.removeAttribute(k);
     else el.setAttribute(k, val === true ? '' : String(val));
