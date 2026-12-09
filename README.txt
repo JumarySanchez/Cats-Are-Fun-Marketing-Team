@@ -26,7 +26,7 @@ Upload the WHOLE folder (not just index.html) to any web host, for example:
   * Hostinger, Bluehost, Namecheap or any cPanel host: upload the contents
     into the public_html folder with the File Manager.
 
-Then point nexoraglobal.studio at the host from your domain settings.
+Then point Solibee.studio at the host from your domain settings.
 Each host has a short guide for this, usually called "custom domain."
 
 To preview on your own computer, double-click index.html. It opens in your browser.
