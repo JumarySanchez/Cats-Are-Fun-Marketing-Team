@@ -1,5 +1,5 @@
 /*
- * Nexora mini renderer.
+ * Soli Bee mini renderer.
  * Reads the page template (in <script type="text/x-template" id="nx-template">),
  * fills {{ holes }} from the Component's renderVals(), handles <sc-for> / <sc-if>,
  * and patches the live DOM in place whenever state changes, so CSS transitions
@@ -134,14 +134,6 @@
       else el.checked = !!val;
       return;
     }
-    if (k === 'muted' && v.tag === 'video') {
-      if (val === old) return;
-      var isMuted = val !== false && val != null;
-      el.muted = isMuted;
-      if (isMuted) el.setAttribute(k, '');
-      else el.removeAttribute(k);
-      return;
-    }
     if (val === old) return;
     if (val === false || val == null) el.removeAttribute(k);
     else el.setAttribute(k, val === true ? '' : String(val));
@@ -209,7 +201,7 @@
   window.DCLogic = DCLogic;
 
   // ---------- mount ----------
-  window.NexoraMount = function (ComponentClass, templateSrc, host) {
+  window.SoliMount = function (ComponentClass, templateSrc, host) {
     var tree = parse(templateSrc), inst = new ComponentClass({}), vkids = [], queued = false, cbs = [], mounted = false;
     function render() {
       queued = false;
