@@ -93,6 +93,7 @@ class Component extends DCLogic {
       { topic: 'gems', short: 'OOTD cover', title: 'How I made an OOTD magazine cover in Canva', src: 'images/ootd-prev.mp4', full: 'images/ootd-full.mp4', poster: 'images/ootd-poster.jpg', len: '1:11' },
       { topic: 'now', short: 'Your list', title: 'Your list is yours: three ways to start email marketing', src: 'images/email-prev.mp4', full: 'images/email-full.mp4', poster: 'images/email-poster.jpg', len: '2:30' },
       { topic: 'now', short: 'Mom log out', title: 'Mom Log Out: give your reel an email twin', src: 'images/mom-prev.mp4', full: 'images/mom-full.mp4', poster: 'images/mom-poster.jpg', len: '0:24' },
+      { topic: 'now', short: 'Social listening', title: 'Social listening', src: 'images/social-listening-prev.mp4', full: 'images/social-listening-full.mp4', poster: 'images/social-listening-poster.jpg', len: '1:59' },
       { topic: 'gems', short: 'Fonts', title: 'Hidden gems in Canva fonts' },
       { topic: 'gems', short: 'Landing page', title: 'Start a landing page in Canva' },
       { topic: 'gems', short: 'Email template', title: 'Design an email template in Canva' },
@@ -761,7 +762,7 @@ class Component extends DCLogic {
       setTopic: function (e) { self.setState({ topic: e.target.value }); },
       setNote: function (e) { self.setState({ note: e.target.value, noteAuto: false }); },
       readyText: (function () { var o = self.optionDefs.filter(function (x) { return x.id === st.picked; })[0]; return o ? 'Your note about \u201c' + o.label + '\u201d is started in the form. Just finish it off.' : 'Pick a card. Our resident critic has opinions, and I\u2019ll start your note for you.'; })(),
-      sendNote: function (e) { if (e && e.preventDefault) e.preventDefault(); self.setState({ noteStatus: 'Thanks for writing! This form gets connected before launch. Until then, please reach out on social.' }); },
+      sendNote: function (e) { if (e && e.preventDefault) e.preventDefault(); self.setState({ noteStatus: 'This form is not connected yet. Please email support@solibee.studio or reach out on Instagram instead.' }); },
       tabs: this.tabDefs.map(function (t) {
         var on = st.tab === t.id, calm = self.carCalm();
         return { label: t.label, pressed: on ? 'true' : 'false', pick: function () { self.carGo(t.id); },
@@ -793,3 +794,4 @@ class Component extends DCLogic {
 }
 
 SoliMount(Component, document.getElementById('nx-template').textContent, document.getElementById('app'));
+if (location.hash) { var target = document.getElementById(location.hash.slice(1)); if (target) target.scrollIntoView(); }

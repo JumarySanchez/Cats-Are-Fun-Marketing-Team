@@ -134,6 +134,7 @@
       else el.checked = !!val;
       return;
     }
+    if (k === 'muted' && (v.tag === 'video' || v.tag === 'audio')) el.muted = val !== false && val != null;
     if (val === old) return;
     if (val === false || val == null) el.removeAttribute(k);
     else el.setAttribute(k, val === true ? '' : String(val));
