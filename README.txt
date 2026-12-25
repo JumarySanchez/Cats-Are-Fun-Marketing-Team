@@ -8,6 +8,8 @@ legal.html        Privacy Policy, Terms of Service, Disclaimer and Accessibility
 css/legal.css     Legal page layout and responsive styles.
 js/runtime.js     Page renderer used by the legal page.
 js/legal.js       Legal page behavior.
+api/contact.js    Vercel endpoint for contact form email.
+package.json      Node.js dependencies for the Vercel endpoint.
 images/           Photos, artwork and video used on the site.
 
 The older home-page styles and interactions in css/styles.css and js/app.js
@@ -34,9 +36,13 @@ To preview on your own computer, double-click index.html. It opens in your brows
 
 Before you launch
 -----------------
-1. Contact: the home page links to support@solibee.studio, (973) 302-5174
-   and the Soli Bee Instagram profile. The contact form is a concept preview;
-   submitting it displays an acknowledgement but does not send or store details.
+1. Contact form: deploy the site to Vercel and add these Environment Variables
+   in the Vercel project settings:
+     ZOHO_EMAIL = the Zoho Mail account used for sending
+     ZOHO_APP_PASSWORD = an app-specific password for that Zoho Mail account
+   The form sends messages through Zoho Mail to support@solibee.studio. If
+   needed, set SMTP_HOST to smtp.zoho.com or smtppro.zoho.com.
+   Keep these credentials in Vercel; never add them to the website files.
 2. Portfolio and videos: replace the sample project descriptions, images
    and video files with current work as needed.
 3. Legal page: review the Privacy Policy, Terms of Service, Disclaimer and

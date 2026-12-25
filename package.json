@@ -1,0 +1,8 @@
+{
+  "name": "soli-bee-website",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "nodemailer": "^11.2.0"
+  }
+}
