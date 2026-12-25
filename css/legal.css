@@ -1,4 +1,10 @@
-body{margin:0;background:#FFF6E6}
+body{margin:0;background:#A6D873}
+.lg-page{position:relative;min-height:100vh;box-sizing:border-box;background-color:#A6D873;background-image:radial-gradient(rgba(26,20,36,.07) 1.5px,transparent 1.5px);background-size:28px 28px;color:#1A1424;font-family:Inter,system-ui,sans-serif}
+.lg-page::before{content:"";position:absolute;inset:0 0 auto;height:460px;pointer-events:none;background:url("../images/meadow-cloud-wide.webp") no-repeat 4% 18px / clamp(140px,22vw,300px),url("../images/meadow-cloud-drift.webp") no-repeat 95% 120px / clamp(140px,20vw,270px)}
+.lg-header{position:relative;max-width:1200px;margin:0 auto;box-sizing:border-box;padding:20px clamp(20px,5vw,64px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.lg-logo{display:block;width:auto;height:clamp(72px,8vw,100px)}
+#legal-main{position:relative}
+.lg-intro{display:flex;flex-direction:column;gap:14px;padding:clamp(24px,4vw,40px);background:#FFF6E6;border:2px solid #1A1424;border-radius:20px;box-shadow:6px 6px 0 #1A1424}
 a{color:#1A1424;text-decoration-thickness:2px;text-underline-offset:3px}a:hover{color:#b3004f}
 a:focus-visible,button:focus-visible{outline:3px solid #0A4FD8;outline-offset:3px;border-radius:4px}
 .lg-skip{position:absolute;left:-9999px;top:8px;z-index:10;padding:10px 16px;background:#1A1424;color:#FFF6E6;border-radius:10px}

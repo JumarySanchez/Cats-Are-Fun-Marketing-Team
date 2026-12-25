@@ -3,17 +3,18 @@ SOLI BEE WEBSITE
 
 What's in this folder
 ---------------------
-index.html        The home page: all the text, sections and layout.
-legal.html        Privacy Policy, Terms of Use, Disclaimer and Accessibility Statement.
-css/styles.css    Colors, fonts, hover effects and animations.
-js/app.js         Everything that moves: the cats, laser pointer, folders,
-                  Jomar's typing bubble, the video reel and the form helper.
-js/runtime.js     A small engine that draws the page and keeps it updated.
-                  You shouldn't need to touch this file.
-images/           Every image used on the site (cats, hero, Jomar).
+index.html        Meadow home page, including its styles and scroll-linked animations.
+legal.html        Privacy Policy, Terms of Service, Disclaimer and Accessibility Statement.
+css/legal.css     Legal page layout and responsive styles.
+js/runtime.js     Page renderer used by the legal page.
+js/legal.js       Legal page behavior.
+images/           Photos, artwork and video used on the site.
 
-Keep these folders together exactly as they are. The page looks for the
-images, css and js folders next to index.html.
+The older home-page styles and interactions in css/styles.css and js/app.js
+are retained but are no longer loaded by index.html.
+
+Keep these folders together exactly as they are. The home page uses the
+images folder; the legal page also uses the css and js folders.
 
 
 How to put it online
@@ -33,18 +34,15 @@ To preview on your own computer, double-click index.html. It opens in your brows
 
 Before you launch
 -----------------
-1. Contact form: it doesn't send messages yet. Connect it to a form service
-   such as Formspree, Jotform or Netlify Forms. In index.html, find
-   <form id="note-form"> and follow your service's instructions.
-2. Portfolio folders: replace [CLIENT OR INDUSTRY] with your real projects.
-   It appears on the three folders in index.html and in workDefs in
-   js/app.js. In index.html, also replace
-   [A SHORT DESCRIPTION OF THE PROJECT] and [ONE LINE ON HOW IT HELPED].
-3. Videos and podcast: add your real video links when they're ready.
-4. Legal page (legal.html): fill in [YOUR STATE].
-   Add the form service to the Privacy Policy when the form is connected,
-   and have a lawyer review the page if you can. Update the "Last updated"
-   date whenever you change it.
+1. Contact: the home page links to support@solibee.studio, (973) 302-5174
+   and the Soli Bee Instagram profile. The contact form is a concept preview;
+   submitting it displays an acknowledgement but does not send or store details.
+2. Portfolio and videos: replace the sample project descriptions, images
+   and video files with current work as needed.
+3. Legal page: review the Privacy Policy, Terms of Service, Disclaimer and
+   Accessibility Statement for your actual practices and local requirements.
+   The legal information is general and should be reviewed by a lawyer.
+   Update the effective and last-updated dates when you change it.
 
 Fonts load from Google Fonts, so the site needs an internet connection to
 show the right typefaces.
