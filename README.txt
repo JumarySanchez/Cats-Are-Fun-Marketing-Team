@@ -3,13 +3,15 @@ SOLI BEE WEBSITE
 
 What's in this folder
 ---------------------
-index.html        Meadow home page, including its styles and scroll-linked animations.
+index.html        Meadow home page and styles.
 legal.html        Privacy Policy, Terms of Service, Disclaimer and Accessibility Statement.
 css/legal.css     Legal page layout and responsive styles.
+js/home.js        Home page behavior and scroll-linked animations.
 js/runtime.js     Page renderer used by the legal page.
 js/legal.js       Legal page behavior.
 api/contact.js    Vercel endpoint for contact form email.
 package.json      Node.js dependencies for the Vercel endpoint.
+vercel.json       Browser security headers for the Vercel deployment.
 images/           Photos, artwork and video used on the site.
 
 The older home-page styles and interactions in css/styles.css and js/app.js
@@ -21,17 +23,14 @@ images folder; the legal page also uses the css and js folders.
 
 How to put it online
 --------------------
-Upload the WHOLE folder (not just index.html) to any web host, for example:
-
-  * Netlify: go to app.netlify.com/drop and drag this folder onto the page.
-  * GitHub Pages, Cloudflare Pages or Vercel: add the folder to a project and deploy.
-  * Hostinger, Bluehost, Namecheap or any cPanel host: upload the contents
-    into the public_html folder with the File Manager.
+Deploy the project to Vercel for the contact form and security headers to work.
+Other hosts require their own server-side form endpoint and configuration.
 
 Then point solibee.studio at the host from your domain settings.
 Each host has a short guide for this, usually called "custom domain."
 
-To preview on your own computer, double-click index.html. It opens in your browser.
+To preview the page, double-click index.html. The form requires a Vercel deployment
+or a local Vercel development server with the environment variables configured.
 
 
 Before you launch

@@ -1,4 +1,23 @@
 /* Soli Bee: page logic (cats, laser pointer, folders, form helper and more). */
+function wheelHex(h, s, v) {
+  var c = v * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = v - c;
+  var rgb = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+  return '#' + rgb.map(function (n) { return Math.round((n + m) * 255).toString(16).padStart(2, '0'); }).join('');
+}
+
+function wheelFromHex(hex) {
+  var value = hex.replace(/^#/, '');
+  if (value.length === 3) value = value.split('').map(function (c) { return c + c; }).join('');
+  var r = parseInt(value.slice(0, 2), 16) / 255, g = parseInt(value.slice(2, 4), 16) / 255, b = parseInt(value.slice(4, 6), 16) / 255;
+  var max = Math.max(r, g, b), min = Math.min(r, g, b), delta = max - min, h = 0;
+  if (delta) {
+    if (max === r) h = 60 * (((g - b) / delta) % 6);
+    else if (max === g) h = 60 * ((b - r) / delta + 2);
+    else h = 60 * ((r - g) / delta + 4);
+  }
+  return { h: (h + 360) % 360, s: max ? delta / max : 0, v: max };
+}
+
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -74,6 +93,9 @@ class Component extends DCLogic {
     this.compTimer = 0; this.compBusy = false;
     this.onCatScroll = this.onCatScroll.bind(this);
     this.state.marqPaused = false;
+    this.state.wheelColor = wheelFromHex('#ff6f91');
+    this.state.wheelHexDraft = '#ff6f91';
+    this.state.wheelPalette = 'complementary';
     this.state.topic = ''; this.state.note = ''; this.state.noteAuto = true;
     this.state.slideKey = 0; this.state.progKey = 0; this.state.carPaused = false;
     this.carTimer = 0;
@@ -127,7 +149,7 @@ class Component extends DCLogic {
       sio.observe(ft); ft.addEventListener('focusin', shoo);
     }
     var me = this; window.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && me.state.playVid >= 0) me.setState({ playVid: -1 }); });
-    if (this.carCalm()) { var sv = document.querySelector('.sb-vid'); if (sv) { sv.pause(); this.setState({ vidPaused: true }); } }
+    if (this.carCalm()) { var sv = document.querySelector('.sb-vid'); if (sv) sv.pause(); }
   }
   carCalm() {
     try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
@@ -618,6 +640,53 @@ class Component extends DCLogic {
     return {
       eyes: eyes, stars: stars, setBox: function (el) { self.box = el; },
       options: options,
+      wheel: (function () {
+        var color = st.wheelColor, h = color.h, s = color.s, v = color.v;
+        var hex = wheelHex(h, s, v);
+        var valid = /^#?(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(st.wheelHexDraft);
+        var offsets = { complementary: [0, 180], analogous: [-30, 0, 30], triadic: [0, 120, 240], tetradic: [0, 90, 180, 270] };
+        var colors = st.wheelPalette === 'monochromatic'
+          ? [{ h: h, s: s, v: v }, { h: h, s: s, v: v * .55 }, { h: h, s: s * .55, v: 1 }]
+          : offsets[st.wheelPalette].map(function (offset) { return { h: (h + offset + 360) % 360, s: s, v: v }; });
+        function setColor(next) { self.setState({ wheelColor: next, wheelHexDraft: wheelHex(next.h, next.s, next.v) }); }
+        function pickPoint(ev) {
+          var rect = ev.currentTarget.getBoundingClientRect(), x = (ev.clientX - rect.left - rect.width / 2) / (rect.width / 2), y = (ev.clientY - rect.top - rect.height / 2) / (rect.height / 2);
+          var distance = Math.sqrt(x * x + y * y);
+          setColor({ h: distance < .001 ? self.state.wheelColor.h : (Math.atan2(y, x) * 180 / Math.PI + 450) % 360, s: Math.min(1, distance), v: self.state.wheelColor.v });
+        }
+        return {
+          hex: hex, draft: st.wheelHexDraft, invalid: valid ? 'false' : 'true',
+          error: valid ? '' : 'Enter a 3- or 6-digit hex color, such as #ff6f91.',
+          palette: st.wheelPalette, brightness: Math.round(v * 100),
+          valueText: 'Hue ' + Math.round(h) % 360 + ' degrees, saturation ' + Math.round(s * 100) + ' percent',
+          hue: Math.round(h) % 360,
+          discStyle: '--wheel-dim: ' + (1 - v),
+          ringStyle: 'background: conic-gradient(#1A1424, ' + hex + ', #ffffff, #1A1424)',
+          colors: colors.map(function (c, i) {
+            var angle = c.h * Math.PI / 180;
+            return { hex: wheelHex(c.h, c.s, c.v), style: 'background: ' + wheelHex(c.h, c.s, c.v), marker: 'left: ' + (50 + Math.sin(angle) * c.s * 50) + '%; top: ' + (50 - Math.cos(angle) * c.s * 50) + '%', first: (st.wheelPalette === 'analogous' ? i === 1 : i === 0) ? 'true' : 'false' };
+          }),
+          pointerDown: function (ev) { ev.preventDefault(); ev.currentTarget.setPointerCapture(ev.pointerId); pickPoint(ev); },
+          pointerMove: function (ev) { if (ev.buttons & 1) pickPoint(ev); },
+          keyDown: function (ev) {
+            var current = self.state.wheelColor, step = ev.shiftKey ? 10 : 2, next = { h: current.h, s: current.s, v: current.v };
+            if (ev.key === 'ArrowLeft') next.h = (next.h - step + 360) % 360;
+            else if (ev.key === 'ArrowRight') next.h = (next.h + step) % 360;
+            else if (ev.key === 'ArrowUp') next.s = Math.min(1, next.s + .05);
+            else if (ev.key === 'ArrowDown') next.s = Math.max(0, next.s - .05);
+            else return;
+            ev.preventDefault(); setColor(next);
+          },
+          setHex: function (ev) {
+            var text = ev.target.value.trim();
+            if (/^#?(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(text)) self.setState({ wheelColor: wheelFromHex(text), wheelHexDraft: text });
+            else self.setState({ wheelHexDraft: text });
+          },
+          setNative: function (ev) { setColor(wheelFromHex(ev.target.value)); },
+          setBrightness: function (ev) { var c = self.state.wheelColor; setColor({ h: c.h, s: c.s, v: Number(ev.target.value) / 100 }); },
+          setPalette: function (ev) { self.setState({ wheelPalette: ev.target.value }); }
+        };
+      })(),
       typed: st.msg.slice(0, st.shown),
       rest: st.msg.slice(st.shown),
       spoken: st.spoken,
@@ -650,9 +719,6 @@ class Component extends DCLogic {
       tbOpenAttr: st.tbOpen ? 'true' : 'false',
       toggleTb: function () { self.setState({ tbOpen: !self.state.tbOpen }); },
       tbKey: function (ev) { if (ev.key === 'Escape' && self.state.tbOpen) { self.setState({ tbOpen: false }); } },
-      vidLabel: st.vidPaused ? 'Play the garden video' : 'Pause the garden video',
-      vidIcon: st.vidPaused ? '\u25B6' : '\u275A\u275A',
-      toggleVid: function (ev) { var v = ev.currentTarget.closest('.sb-vbox').querySelector('video'); if (!v) return; if (v.paused) { v.play(); self.setState({ vidPaused: false }); } else { v.pause(); self.setState({ vidPaused: true }); } },
       toggleMenu: function () { self.setState({ menuOpen: !self.state.menuOpen }); },
       closeMenu: function () { if (self.state.menuOpen) self.setState({ menuOpen: false }); },
       menuKey: function (ev) { if (ev.key === 'Escape' && self.state.menuOpen) { self.setState({ menuOpen: false }); var b = document.querySelector('.sb-folderbtn'); if (b) b.focus(); } },

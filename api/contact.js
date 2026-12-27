@@ -9,6 +9,16 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ ok: false, error: 'Method not allowed' });
   }
 
+  let origin;
+  try {
+    origin = new URL(req.headers.origin);
+  } catch (error) {
+    return res.status(403).json({ ok: false, error: 'Not allowed' });
+  }
+  if (!['http:', 'https:'].includes(origin.protocol) || origin.host !== req.headers.host) {
+    return res.status(403).json({ ok: false, error: 'Not allowed' });
+  }
+
   const body = req.body;
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
     return res.status(400).json({ ok: false, error: 'Invalid request' });
